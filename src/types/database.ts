@@ -1,6 +1,6 @@
 import type { Language } from "../i18n/types";
 
-export type WorkspaceRole = "owner" | "staff" | "superchat_admin";
+export type WorkspaceRole = "owner" | "member" | "staff" | "superchat_admin";
 export type ConnectionStatus = "connected" | "disconnected" | "action_required" | "not_configured";
 export type BookingStatus = "pending" | "confirmed" | "completed" | "cancelled";
 export type HandoverStatus = "open" | "in_progress" | "resolved";

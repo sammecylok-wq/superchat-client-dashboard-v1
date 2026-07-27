@@ -25,12 +25,18 @@ VITE_SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_KEY
 ## 3. Run the migration
 
 1. Open **Supabase Dashboard → SQL Editor**.
-2. Create a new query.
-3. Copy all of `supabase/migrations/001_initial_dashboard.sql`.
-4. Confirm you are in the new dashboard project, then run it once.
-5. Review the output and confirm there are no SQL errors.
+2. Run the files in `supabase/migrations` in filename order:
+   - `001_initial_dashboard.sql`
+   - `002_add_member_workspace_role.sql`
+   - `003_auto_assign_new_users.sql`
+3. Run each file as a separate query so PostgreSQL commits the new `member`
+   enum value before the next migration uses it.
+4. Review the output and confirm there are no SQL errors.
 
-The migration creates 10 tables, five enums, indexes, timestamp triggers, the Auth profile trigger, Workspace permission functions and RLS policies.
+Together, the migrations create the dashboard schema, RLS policies and Auth
+trigger. Every new Auth user receives a profile and a `member` membership in
+the default Workspace. Existing memberships are not overwritten, so the
+current owner remains `owner`.
 
 ## 4. Run the demo seed
 
