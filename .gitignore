@@ -1,0 +1,39 @@
+# Dependencies and production output
+node_modules/
+dist/
+coverage/
+.vite/
+
+# Local environment files
+.env
+.env.local
+.env.production
+.env.development
+.env.test
+.env.*.local
+*.local
+
+# Safe, value-free templates remain tracked
+!.env.example
+!.env.production.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# TypeScript incremental build state
+*.tsbuildinfo
+
+# Accidental nested empty repository; this is not project source
+/superchat-client-dashboard-v1/
